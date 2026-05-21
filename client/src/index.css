@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* SAP Horizon Light - exact palette */
+  --sap-shell-bg: #fff;                  /* Shell header: white */
+  --sap-shell-border: #e5e5e5;           /* Shell bottom border */
+  --sap-sidebar-bg: #f5f6f7;            /* Sidebar: very light gray */
+  --sap-sidebar-border: #e5e5e5;         /* Sidebar right border */
+  --sap-nav-active-bg: #e8f1fd;          /* Active nav item bg */
+  --sap-nav-active-text: #0070f2;        /* Active nav item text - SAP blue */
+  --sap-nav-active-border: #0070f2;      /* Active nav left border */
+  --sap-nav-hover-bg: #edf1f7;           /* Hover nav item */
+  --sap-nav-text: #32363a;               /* Nav text */
+  --sap-nav-subtext: #6a6d70;            /* Nav subtext */
+  --sap-blue: #0070f2;                   /* SAP Horizon primary blue */
+  --sap-blue-hover: #0064d9;
+  --sap-teal: #00b0c8;                   /* Improving teal accent */
+  --sap-content-bg: #f5f6f7;            /* Page content background */
+  --sap-card-bg: #ffffff;
+  --sap-section-label: #32363a;
+  --sap-label: #32363a;
+
+  /* Improving brand */
+  --improving-navy: #1B3A6B;
+  --improving-teal: #00B0C8;
+
+  --radius: 0.5rem;
+  --background: #f5f6f7;
+  --foreground: #32363a;
+  --card: #ffffff;
+  --card-foreground: #32363a;
+  --popover: #ffffff;
+  --popover-foreground: #32363a;
+  --primary: #0070f2;
+  --primary-foreground: #ffffff;
+  --secondary: #00b0c8;
+  --secondary-foreground: #ffffff;
+  --muted: #f0f1f2;
+  --muted-foreground: #6a6d70;
+  --accent: #e8f1fd;
+  --accent-foreground: #0070f2;
+  --destructive: #bb0000;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #0070f2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: '72', 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #32363a;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; max-width: 1400px; }
+  }
+
+  /* SAP Horizon Shell Header */
+  .sap-shell-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  /* SAP Horizon Sidebar */
+  .sap-sidebar {
+    background: #f5f6f7;
+    border-right: 1px solid #e5e5e5;
+  }
+
+  /* SAP Horizon Nav Item */
+  .sap-nav-item {
+    transition: background 0.1s ease, color 0.1s ease;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+  }
+  .sap-nav-item:hover {
+    background: #edf1f7;
+  }
+  .sap-nav-item.active {
+    background: #e8f1fd;
+    border-left-color: #0070f2;
+  }
+
+  /* SAP section label - teal underline style */
+  .sap-section-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #32363a;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #00B0C8;
+  }
+
+  /* Gantt bar */
+  .gantt-bar {
+    border-radius: 3px;
+    height: 22px;
+    background: linear-gradient(90deg, #1B3A6B, #0070f2);
+    transition: width 0.3s ease;
+  }
+}
